@@ -9,3 +9,5 @@
 Tools: Blender, 3ds Max, V-Ray, Cinema 4D, AutoCAD, After Effects.
 
 Contact: WhatsApp +92 314 6552596 (https://wa.me/923146552596) · moiztanveer99@gmail.com
+
+LinkedIn, Instagram, Behance, Facebook, YouTube, TikTok: /moiztanveer99
