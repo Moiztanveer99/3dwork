@@ -71,7 +71,8 @@ footer h2 a{text-decoration:none;border-bottom:2px solid var(--acc)}
 /* project overlay */
 .ov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
 .ov.open{display:block}
-.ov-top{position:sticky;top:0;background:rgba(14,14,13,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:2}
+body.ovopen>nav,body.ovopen>header,body.ovopen>section,body.ovopen>footer{visibility:hidden}
+.ov-top{position:sticky;top:0;background:var(--bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:2}
 .ov-top .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
 .x{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;cursor:pointer}
 .x:hover{border-color:var(--acc)}
@@ -86,6 +87,11 @@ footer h2 a{text-decoration:none;border-bottom:2px solid var(--acc)}
 .media img{cursor:zoom-in}
 .media video{background:#fff}
 #pano{height:70vh;grid-column:span 2}
+.msec{grid-column:1/-1;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--mute);padding:36px 0 4px;border-top:1px solid var(--line);margin-top:20px;background:none}
+figure.dwg{background:#fff;border-radius:8px;overflow:hidden;margin:0}
+figure.dwg img{width:100%;display:block;cursor:zoom-in}
+figure.dwg figcaption{background:var(--bg2);color:var(--mute);font-size:13px;padding:10px 14px}
+.lb img{background:#fff}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out}
 .lb.open{display:flex}.lb img{max-width:94vw;max-height:92vh}
 @media(max-width:820px){nav ul{display:none}.intro,.about,.ov-head{grid-template-columns:1fr}.tools{justify-content:flex-start}.reel{grid-template-columns:repeat(2,1fr)}.card,.card.third{grid-column:span 12}.media{grid-template-columns:1fr}.media .full,#pano{grid-column:span 1}}
@@ -146,8 +152,8 @@ const thumbOf=m=>m.i?`assets/img/${m.i}-sm.webp`:m.v?m.v.replace("assets/video/"
 const P=[
 {id:"desert",title:"Desert Technologies — Exhibition Stand",cat:"exhibition",tag:"Exhibition stand",size:"wide",cover:I("exhibition-booth-desert-technologies--render-0-4"),
  text:"An open-plan exhibition stand with a sweeping green canopy frame, reception counter, meeting tables and a large media wall, designed and visualised for client presentation.",
- facts:{Client:"Desert Technologies",Scope:"Stand design, 3D, renders",Tools:"3ds Max, V-Ray, AutoCAD"},
- media:[{i:"exhibition-booth-desert-technologies--render-0-4",full:1},{i:"exhibition-booth-desert-technologies--render-0-1"},{i:"exhibition-booth-desert-technologies--render-0-2"},{i:"exhibition-booth-desert-technologies--render-0-3"},{i:"exhibition-booth-desert-technologies--00"}]},
+ facts:{Client:"Desert Technologies",Scope:"Stand design, CAD drawings, 3D, renders",Tools:"3ds Max, V-Ray, AutoCAD"},
+ media:[{i:"exhibition-booth-desert-technologies--render-0-4",full:1},{i:"exhibition-booth-desert-technologies--render-0-1"},{i:"exhibition-booth-desert-technologies--render-0-2"},{i:"exhibition-booth-desert-technologies--render-0-3"},{i:"exhibition-booth-desert-technologies--00"},{i:"desert--drawing-floor-plan",dr:1,cap:"Floor plan — 10 × 9 m stand, dimensions in mm"},{i:"desert--drawing-front-elevation",dr:1,cap:"Front elevation — canopy radii, LED wall and counter heights"},{i:"desert--drawing-elevations",dr:1,full:1,cap:"Side elevations"},{i:"desert--container-graphics",dr:1,full:1,cap:"SAHARA container wrap graphics"}]},
 {id:"zoemtrition",title:"Zoemtrition — La Bomba",cat:"product",tag:"Product animation",size:"",fit:"contain",cover:I("jar-blueberry--studio"),
  text:"Packaging visualisation and looping product animations for Zoemtrition's La Bomba pre-workout range and branded shaker, built for social and e-commerce.",
  facts:{Client:"Zoemtrition",Scope:"Modelling, labels, lighting, animation",Tools:"Blender"},
@@ -171,7 +177,7 @@ const P=[
 {id:"dessert",title:"Dessert Cup Packaging",cat:"product",tag:"Product animation",size:"",cover:I("jar-project--pres"),
  text:"Clear dessert cup packaging with swirled cream tops, shown as stills and short turntable animations.",
  facts:{Scope:"Packaging, liquids, animation",Tools:"Blender"},
- media:[{v:V("jar-project--0001"),full:1},{i:"jar-project--pres"},{i:"jar-project--sife"},{v:V("jar-project--0001-1"),full:1}]},
+ media:[{v:V("jar-project--0001"),full:1},{i:"jar-project--pres"},{i:"jar-project--sife"},{v:V("jar-project--0001-1"),full:1},{i:"jar-project--design-concepts-1",dr:1,full:1,cap:"Colour and swirl-top design concepts"},{i:"jar-project--design-concepts-2",dr:1,full:1,cap:"Final colourways"}]},
 {id:"logo",title:"Logo Animations",cat:"motion",tag:"Motion",size:"",cover:I("logo-animation--logo-animation-script-poster"),
  text:"Intro and outro logo reveals, including a glowing neon build and a dripping chocolate outro.",
  facts:{Scope:"Logo reveals",Tools:"Blender, After Effects"},
@@ -179,8 +185,8 @@ const P=[
 ];
 const g=document.getElementById('grid');
 g.innerHTML=P.map(p=>{
- const ni=p.media.filter(m=>m.i).length, nv=p.media.filter(m=>m.v).length, pano=p.media.some(m=>m.pano);
- const cnt=[ni?`${ni} image${ni>1?'s':''}`:'',nv?`${nv} video${nv>1?'s':''}`:'',pano?'360° view':''].filter(Boolean).join(' · ');
+ const ni=p.media.filter(m=>m.i&&!m.dr).length, nd=p.media.filter(m=>m.dr).length, nv=p.media.filter(m=>m.v).length, pano=p.media.some(m=>m.pano);
+ const cnt=[ni?`${ni} image${ni>1?'s':''}`:'',nv?`${nv} video${nv>1?'s':''}`:'',pano?'360° view':'',nd?`${nd} drawing${nd>1?'s':''}`:''].filter(Boolean).join(' · ');
  const extra=p.media.slice(0,5).map(thumbOf).filter(t=>!t.includes(p.cover.split('/').pop().replace('.webp','')));
  const strip=extra.length?`<div class="strip">${extra.slice(0,4).map(t=>`<img loading="lazy" src="${t}" alt="">`).join('')}${p.media.length>5?`<span>+${p.media.length-5}</span>`:''}</div>`:'';
  return `<a class="card ${p.size} ${p.fit||''}" data-cat="${p.cat}" href="#${p.id}"><div class="thumb"><img loading="lazy" src="${p.cover.replace('.webp','-sm.webp').replace('-poster-sm','-poster')}" alt="${p.title}"><span class="badge">${cnt}</span><span class="open">View project →</span>${strip}</div><div class="meta"><h3>${p.title}</h3><span class="tag">${p.tag}</span></div></a>`}).join('');
@@ -188,10 +194,12 @@ document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.
 const ov=document.getElementById('ov'),lb=document.getElementById('lb');let viewer=null;
 function open(id){const p=P.find(x=>x.id===id);if(!p)return close(true);
  document.getElementById('ovhead').innerHTML=`<div><div class="eyebrow">${p.tag}</div><h2 style="margin-top:14px">${p.title}</h2></div><div><p>${p.text}</p><dl class="facts">${Object.entries(p.facts).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`;
- document.getElementById('ovmedia').innerHTML=p.media.map(m=>m.pano?`<div id="pano"></div>`:m.v?`<video class="${m.full?'full':''}" src="${m.v}" autoplay muted loop playsinline controls></video>`:`<img class="${m.full?'full':''}" loading="lazy" src="${I(m.i)}" alt="${p.title}">`).join('');
- ov.classList.add('open');ov.scrollTop=0;document.body.style.overflow='hidden';
+ const item=m=>m.pano?`<div id="pano"></div>`:m.v?`<video class="${m.full?'full':''}" src="${m.v}" autoplay muted loop playsinline controls></video>`:m.dr?`<figure class="dwg ${m.full?'full':''}"><img loading="lazy" src="${I(m.i)}" alt="${m.cap||p.title}"><figcaption>${m.cap||''}</figcaption></figure>`:`<img class="${m.full?'full':''}" loading="lazy" src="${I(m.i)}" alt="${p.title}">`;
+ const main=p.media.filter(m=>!m.dr), drs=p.media.filter(m=>m.dr);
+ document.getElementById('ovmedia').innerHTML=main.map(item).join('')+(drs.length?`<h4 class="msec">Drawings, measurements &amp; design development</h4>`+drs.map(item).join(''):'');
+ ov.classList.add('open');document.body.classList.add('ovopen');ov.scrollTop=0;document.body.style.overflow='hidden';
  const pm=p.media.find(m=>m.pano);if(pm&&window.pannellum)viewer=pannellum.viewer('pano',{type:'equirectangular',panorama:pm.pano,autoLoad:true,autoRotate:-2,showZoomCtrl:false});}
-function close(noHash){ov.classList.remove('open');document.body.style.overflow='';document.getElementById('ovmedia').innerHTML='';if(viewer){viewer.destroy();viewer=null}if(!noHash)history.pushState('',document.title,location.pathname+location.search+'#work')}
+function close(noHash){ov.classList.remove('open');document.body.classList.remove('ovopen');document.body.style.overflow='';document.getElementById('ovmedia').innerHTML='';if(viewer){viewer.destroy();viewer=null}if(!noHash)history.pushState('',document.title,location.pathname+location.search+'#work')}
 document.getElementById('close').onclick=()=>close();
 const route=()=>{const h=location.hash.slice(1);if(P.some(p=>p.id===h))open(h);else if(ov.classList.contains('open'))close(true)};
 addEventListener('hashchange',route);route();
